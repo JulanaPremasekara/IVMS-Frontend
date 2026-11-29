@@ -1,1 +1,689 @@
 @import "tailwindcss";
+
+html,
+body,
+#root {
+  min-height: 100%;
+  width: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+.app-main-content {
+  color: #334155;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.app-login-page {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-block: clamp(1rem, 3vh, 2rem);
+}
+
+.app-login-content {
+  padding-inline: clamp(1rem, 4vw, 1.5rem);
+}
+
+.app-login-card-content {
+  padding: clamp(1.25rem, 5vw, 2.5rem);
+}
+
+.app-main-content h1 {
+  color: #0f172a;
+  font-size: clamp(1.375rem, 1.2rem + 0.5vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.app-main-content h2 {
+  color: #1e293b;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.app-main-content h3 {
+  color: #334155;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.app-main-content [class~="min-h-screen"][class~="bg-gray-50"] {
+  min-height: auto;
+  padding: 0;
+  background-color: transparent;
+}
+
+.app-main-content [class~="bg-white"][class*="rounded"][class*="border"],
+.app-main-content [class~="bg-white"][class*="rounded"][class*="shadow"] {
+  border-color: #e2e8f0;
+  border-radius: 0.875rem;
+  box-shadow: 0 1px 3px rgb(15 23 42 / 6%);
+}
+
+.app-main-content [class~="bg-purple-600"],
+.app-main-content [class~="bg-purple-500"],
+.app-main-content [class~="bg-indigo-600"],
+.app-main-content [class~="bg-indigo-500"] {
+  background-color: #2563eb;
+}
+
+.app-main-content [class~="text-purple-600"],
+.app-main-content [class~="text-purple-500"],
+.app-main-content [class~="text-indigo-600"],
+.app-main-content [class~="text-indigo-500"] {
+  color: #2563eb;
+}
+
+.app-main-content :where(input, select, textarea) {
+  border-color: #cbd5e1;
+  border-radius: 0.625rem;
+  color: #0f172a;
+}
+
+.app-main-content :where(input, select, textarea):focus {
+  border-color: #3b82f6;
+  outline: 2px solid rgb(59 130 246 / 16%);
+  outline-offset: 1px;
+}
+
+.app-main-content table {
+  border-color: #e2e8f0;
+}
+
+.app-main-content thead {
+  background-color: #f8fafc;
+}
+
+.app-main-content th {
+  color: #475569;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+}
+
+.app-main-content tbody tr {
+  border-color: #f1f5f9;
+}
+
+.app-main-content tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+.app-main-content .ai-dashboard-container {
+  --ai-bg-dark: #f8fafc;
+  --ai-glass-bg: #ffffff;
+  --ai-glass-border: #e2e8f0;
+  --ai-accent-purple: #2563eb;
+  --ai-text-primary: #0f172a;
+  --ai-text-secondary: #64748b;
+  background-color: #f8fafc;
+  color: #0f172a;
+  padding: clamp(1rem, 3vw, 3rem);
+}
+
+.app-main-content .ai-dashboard-container .bg-gradient {
+  background:
+    radial-gradient(circle at 10% 20%, rgb(59 130 246 / 5%) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgb(59 130 246 / 5%) 0%, transparent 40%);
+}
+
+.app-main-content .ai-dashboard-container .card {
+  border-color: #e2e8f0;
+  border-radius: 0.875rem;
+  box-shadow: 0 1px 3px rgb(15 23 42 / 6%);
+}
+
+.app-sidebar {
+  flex: 0 0 16rem;
+}
+
+.app-sidebar-backdrop,
+.app-menu-toggle {
+  display: none;
+}
+
+.app-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: 0 0 auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.625rem;
+  color: #475569;
+  background: #fff;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.app-theme-toggle:hover {
+  background: #f1f5f9;
+}
+
+.app-main-content,
+.app-main-content > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.app-main-content :where(.flex > *, .grid > *) {
+  min-width: 0;
+}
+
+.app-main-content :where(input, select, textarea, button) {
+  max-width: 100%;
+}
+
+.app-main-content table {
+  max-width: 100%;
+}
+
+@media (max-width: 1023px) {
+  .app-layout-body {
+    min-width: 0;
+  }
+
+  .app-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 60;
+    height: 100vh;
+    height: 100dvh;
+    transform: translateX(-100%);
+    transition: transform 180ms ease-in-out;
+  }
+
+  .app-sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .app-sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    border: 0;
+    background: rgb(15 23 42 / 40%);
+  }
+
+  .app-menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex: 0 0 auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem;
+    color: #475569;
+    background: white;
+  }
+
+  .app-main {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 1200px) {
+  .app-main-content [class~="grid-cols-5"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .app-header {
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .app-header-brand {
+    min-width: 0;
+    gap: 0.625rem;
+  }
+
+  .app-header-title {
+    font-size: 1rem;
+  }
+
+  .app-header-subtitle {
+    display: none;
+  }
+
+  .app-header-actions {
+    gap: 0.75rem;
+  }
+
+  .app-role-badge {
+    max-width: 8rem;
+    overflow: hidden;
+    padding: 0.4rem 0.55rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.7rem;
+  }
+
+  .app-main {
+    padding: 1rem;
+  }
+
+  .app-main-content [class~="grid-cols-2"],
+  .app-main-content [class~="grid-cols-3"],
+  .app-main-content [class~="grid-cols-4"],
+  .app-main-content [class~="grid-cols-5"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .app-main-content :where(.flex) {
+    flex-wrap: wrap;
+  }
+
+  .app-main-content :where(h1, h2, h3) {
+    overflow-wrap: anywhere;
+  }
+
+  .app-main-content :where(input, select, textarea) {
+    min-width: 0;
+  }
+
+  .app-main-content table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .app-main-content .ai-dashboard-container header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .app-main-content .ai-dashboard-container .search-box {
+    width: 100%;
+  }
+
+  .app-main-content .ai-dashboard-container .dashboard-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-sidebar {
+    transition: none;
+  }
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  background: #0f172a;
+  --app-dark-bg: #0f172a;
+  --app-dark-surface: #1e293b;
+  --app-dark-surface-raised: #273449;
+  --app-dark-border: #334155;
+  --app-dark-text: #e2e8f0;
+  --app-dark-muted: #a8b6c9;
+}
+
+html[data-theme="dark"] body {
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+html[data-theme="dark"] .app-layout,
+html[data-theme="dark"] .app-main {
+  background-color: #0f172a;
+}
+
+html[data-theme="dark"] .app-header,
+html[data-theme="dark"] .app-sidebar,
+html[data-theme="dark"] .app-theme-toggle {
+  background-color: #1e293b;
+  border-color: #334155;
+  color: #cbd5e1;
+}
+
+html[data-theme="dark"] .app-header-title,
+html[data-theme="dark"] .app-sidebar a {
+  color: #e2e8f0;
+}
+
+html[data-theme="dark"] .app-header [class~="bg-white"] {
+  background-color: var(--app-dark-surface);
+}
+
+html[data-theme="dark"] .app-header [class~="text-slate-800"],
+html[data-theme="dark"] .app-header [class~="text-slate-700"],
+html[data-theme="dark"] .app-header [class~="text-slate-600"] {
+  color: var(--app-dark-text);
+}
+
+html[data-theme="dark"] .app-header [class~="text-slate-400"] {
+  color: var(--app-dark-muted);
+}
+
+html[data-theme="dark"] .app-sidebar a:hover,
+html[data-theme="dark"] .app-sidebar a[class*="bg-purple-50"] {
+  background-color: #273449;
+  color: #93c5fd;
+}
+
+html[data-theme="dark"] .app-main-content :is(button, a, [role="button"]) {
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, filter 150ms ease, box-shadow 150ms ease;
+}
+
+html[data-theme="dark"] .app-main-content :is(button, a, [role="button"]):hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+
+html[data-theme="dark"] .app-main-content :is(button, a, [role="button"])[class*="hover:bg-white"]:hover,
+html[data-theme="dark"] .app-main-content :is(button, a, [role="button"])[class*="hover:bg-slate-50"]:hover,
+html[data-theme="dark"] .app-main-content :is(button, a, [role="button"])[class*="hover:bg-slate-100"]:hover,
+html[data-theme="dark"] .app-main-content :is(button, a, [role="button"])[class*="hover:bg-gray-50"]:hover,
+html[data-theme="dark"] .app-main-content :is(button, a, [role="button"])[class*="hover:bg-gray-100"]:hover {
+  background-color: #334155 !important;
+  color: #f8fafc !important;
+  filter: none;
+}
+
+html[data-theme="dark"] .app-main-content :is(button, a, [role="button"])[class*="hover:bg-white"]:hover svg,
+html[data-theme="dark"] .app-main-content :is(button, a, [role="button"])[class*="hover:bg-slate-50"]:hover svg,
+html[data-theme="dark"] .app-main-content :is(button, a, [role="button"])[class*="hover:bg-gray-50"]:hover svg {
+  color: #f8fafc;
+}
+
+html[data-theme="dark"] .app-theme-toggle:hover {
+  background-color: #334155;
+}
+
+html[data-theme="dark"] .app-main-content {
+  color: #cbd5e1;
+}
+
+html[data-theme="dark"] .app-main-content [class~="bg-white"],
+html[data-theme="dark"] [class~="bg-white"] {
+  background-color: #1e293b;
+}
+
+html[data-theme="dark"] .app-main-content [class~="bg-slate-50"],
+html[data-theme="dark"] .app-main-content [class~="bg-gray-50"],
+html[data-theme="dark"] .app-main-content [class~="bg-slate-100"],
+html[data-theme="dark"] .app-main-content [class~="bg-gray-100"],
+html[data-theme="dark"] .app-main-content [class~="bg-slate-200"],
+html[data-theme="dark"] .app-main-content [class~="bg-gray-200"] {
+  background-color: #0f172a;
+}
+
+html[data-theme="dark"] .app-main-content [class~="text-slate-900"],
+html[data-theme="dark"] .app-main-content [class~="text-slate-800"],
+html[data-theme="dark"] .app-main-content [class~="text-slate-700"],
+html[data-theme="dark"] .app-main-content [class~="text-gray-900"],
+html[data-theme="dark"] .app-main-content [class~="text-gray-800"],
+html[data-theme="dark"] .app-main-content [class~="text-gray-700"] {
+  color: #e2e8f0;
+}
+
+html[data-theme="dark"] .app-main-content [class~="text-slate-600"],
+html[data-theme="dark"] .app-main-content [class~="text-slate-500"],
+html[data-theme="dark"] .app-main-content [class~="text-gray-600"],
+html[data-theme="dark"] .app-main-content [class~="text-gray-500"],
+html[data-theme="dark"] .app-main-content [class~="text-slate-400"],
+html[data-theme="dark"] .app-main-content [class~="text-gray-400"],
+html[data-theme="dark"] .app-main-content [class~="text-slate-300"],
+html[data-theme="dark"] .app-main-content [class~="text-gray-300"],
+html[data-theme="dark"] .app-main-content [class~="text-black"] {
+  color: var(--app-dark-muted);
+}
+
+html[data-theme="dark"] .app-main-content [class*="border-slate-"],
+html[data-theme="dark"] .app-main-content [class*="border-gray-"] {
+  border-color: var(--app-dark-border);
+}
+
+html[data-theme="dark"] .app-main-content :where(input, select, textarea) {
+  border-color: #475569;
+  background-color: #0f172a;
+  color: #e2e8f0;
+}
+
+html[data-theme="dark"] .app-main-content :where(input, select, textarea)::placeholder {
+  color: #94a3b8;
+}
+
+html[data-theme="dark"] .app-main-content thead,
+html[data-theme="dark"] .app-main-content tbody tr:hover {
+  background-color: var(--app-dark-surface-raised);
+}
+
+html[data-theme="dark"] .app-main-content th {
+  background-color: var(--app-dark-surface-raised);
+  color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .app-main-content tbody tr {
+  background-color: var(--app-dark-surface) !important;
+}
+
+html[data-theme="dark"] .app-main-content tbody tr:hover {
+  background-color: var(--app-dark-surface-raised) !important;
+}
+
+html[data-theme="dark"] .app-main-content tbody td {
+  color: var(--app-dark-text) !important;
+}
+
+html[data-theme="dark"] .app-main-content [class~="bg-blue-50"],
+html[data-theme="dark"] .app-main-content [class~="bg-indigo-50"],
+html[data-theme="dark"] .app-main-content [class~="bg-purple-50"],
+html[data-theme="dark"] .app-main-content [class~="bg-blue-100"],
+html[data-theme="dark"] .app-main-content [class~="bg-indigo-100"],
+html[data-theme="dark"] .app-main-content [class~="bg-purple-100"] {
+  background-color: rgb(59 130 246 / 16%);
+}
+
+html[data-theme="dark"] .app-main-content [class~="bg-emerald-50"],
+html[data-theme="dark"] .app-main-content [class~="bg-green-50"],
+html[data-theme="dark"] .app-main-content [class~="bg-emerald-100"],
+html[data-theme="dark"] .app-main-content [class~="bg-green-100"] {
+  background-color: rgb(16 185 129 / 16%);
+}
+
+html[data-theme="dark"] .app-main-content [class~="bg-amber-50"],
+html[data-theme="dark"] .app-main-content [class~="bg-yellow-50"],
+html[data-theme="dark"] .app-main-content [class~="bg-amber-100"],
+html[data-theme="dark"] .app-main-content [class~="bg-yellow-100"] {
+  background-color: rgb(245 158 11 / 16%);
+}
+
+html[data-theme="dark"] .app-main-content [class~="bg-red-50"],
+html[data-theme="dark"] .app-main-content [class~="bg-rose-50"],
+html[data-theme="dark"] .app-main-content [class~="bg-red-100"],
+html[data-theme="dark"] .app-main-content [class~="bg-rose-100"] {
+  background-color: rgb(239 68 68 / 16%);
+}
+
+html[data-theme="dark"] .app-main-content [class*="from-indigo-50"],
+html[data-theme="dark"] .app-main-content [class*="from-blue-50"] {
+  background-image: linear-gradient(135deg, #1e3a8a, #1e293b);
+}
+
+html[data-theme="dark"] .app-main-content [class*="from-indigo-50"],
+html[data-theme="dark"] .app-main-content [class*="from-blue-50"],
+html[data-theme="dark"] .app-main-content [class*="to-blue-50"] {
+  border-color: #334155;
+}
+
+html[data-theme="dark"] .app-main-content [class~="text-blue-600"],
+html[data-theme="dark"] .app-main-content [class~="text-blue-700"],
+html[data-theme="dark"] .app-main-content [class~="text-blue-800"],
+html[data-theme="dark"] .app-main-content [class~="text-blue-900"],
+html[data-theme="dark"] .app-main-content [class~="text-indigo-600"],
+html[data-theme="dark"] .app-main-content [class~="text-indigo-700"],
+html[data-theme="dark"] .app-main-content [class~="text-purple-600"],
+html[data-theme="dark"] .app-main-content [class~="text-purple-700"] {
+  color: #93c5fd;
+}
+
+html[data-theme="dark"] .app-main-content [class~="text-emerald-600"],
+html[data-theme="dark"] .app-main-content [class~="text-emerald-700"],
+html[data-theme="dark"] .app-main-content [class~="text-green-600"],
+html[data-theme="dark"] .app-main-content [class~="text-green-700"] {
+  color: #6ee7b7;
+}
+
+html[data-theme="dark"] .app-main-content [class~="text-amber-600"],
+html[data-theme="dark"] .app-main-content [class~="text-amber-700"],
+html[data-theme="dark"] .app-main-content [class~="text-yellow-600"],
+html[data-theme="dark"] .app-main-content [class~="text-yellow-700"],
+html[data-theme="dark"] .app-main-content [class~="text-orange-600"],
+html[data-theme="dark"] .app-main-content [class~="text-orange-700"] {
+  color: #fcd34d;
+}
+
+html[data-theme="dark"] .app-main-content [class~="text-red-600"],
+html[data-theme="dark"] .app-main-content [class~="text-red-700"],
+html[data-theme="dark"] .app-main-content [class~="text-rose-600"],
+html[data-theme="dark"] .app-main-content [class~="text-rose-700"] {
+  color: #fda4af;
+}
+
+html[data-theme="dark"] .app-sidebar-status {
+  background-color: #273449;
+  border-color: #334155;
+}
+
+html[data-theme="dark"] .app-sidebar-status :is(span, p) {
+  color: #e2e8f0;
+}
+
+html[data-theme="dark"] .app-main-content [class~="bg-white"] h3 {
+  color: #e2e8f0;
+}
+
+html[data-theme="dark"] .app-main-content .ai-dashboard-container {
+  --ai-bg-dark: #0f172a;
+  --ai-glass-bg: #1e293b;
+  --ai-glass-border: #334155;
+  --ai-text-primary: #e2e8f0;
+  --ai-text-secondary: #94a3b8;
+  background-color: #0f172a;
+  color: #e2e8f0;
+}
+
+html[data-theme="dark"] .app-main-content .app-purchase-order-page,
+html[data-theme="dark"] .app-main-content .app-ai-suggested-po {
+  background-color: var(--app-dark-bg) !important;
+  color: var(--app-dark-text);
+}
+
+html[data-theme="dark"] .app-main-content .app-purchase-order-page [class~="bg-white"],
+html[data-theme="dark"] .app-main-content .app-ai-suggested-po [class~="bg-white"] {
+  background-color: var(--app-dark-surface) !important;
+}
+
+html[data-theme="dark"] .app-main-content .app-purchase-order-page [class*="bg-slate-50"],
+html[data-theme="dark"] .app-main-content .app-ai-suggested-po [class*="bg-slate-50"],
+html[data-theme="dark"] .app-main-content .app-purchase-order-page [class*="bg-blue-50"] {
+  background-color: var(--app-dark-surface-raised) !important;
+}
+
+html[data-theme="dark"] .app-main-content .app-purchase-order-page [class*="text-slate-"],
+html[data-theme="dark"] .app-main-content .app-ai-suggested-po [class*="text-slate-"] {
+  color: var(--app-dark-text);
+}
+
+html[data-theme="dark"] .app-main-content .app-purchase-order-page [class*="border-slate-"],
+html[data-theme="dark"] .app-main-content .app-ai-suggested-po [class*="border-slate-"] {
+  border-color: var(--app-dark-border);
+}
+
+html[data-theme="dark"] .app-main-content .app-order-form,
+html[data-theme="dark"] .app-main-content .app-orders-table,
+html[data-theme="dark"] .app-main-content .app-sales-engine {
+  color: var(--app-dark-text);
+}
+
+html[data-theme="dark"] .app-main-content .app-order-form h2,
+html[data-theme="dark"] .app-main-content .app-order-form h3,
+html[data-theme="dark"] .app-main-content .app-order-form label,
+html[data-theme="dark"] .app-main-content .app-orders-table h2,
+html[data-theme="dark"] .app-main-content .app-sales-engine > div > h1,
+html[data-theme="dark"] .app-main-content .app-sales-engine > div > p {
+  color: var(--app-dark-text) !important;
+}
+
+html[data-theme="dark"] .app-main-content .app-order-form input {
+  border-color: #475569 !important;
+  background-color: var(--app-dark-bg) !important;
+  color: var(--app-dark-text) !important;
+}
+
+html[data-theme="dark"] .app-main-content .app-sales-engine button:not([style*="background-color"]) {
+  color: var(--app-dark-muted) !important;
+}
+
+html[data-theme="dark"] .app-main-content .app-sales-engine button[style*="border-bottom-color"] {
+  color: #93c5fd !important;
+}
+
+html[data-theme="dark"] .app-main-content .app-orders-table th {
+  background-color: var(--app-dark-surface-raised);
+  color: var(--app-dark-text);
+}
+
+html[data-theme="dark"] .app-main-content .app-orders-table [style*="background-color: rgb(251, 191, 36)"] {
+  color: #0f172a !important;
+}
+
+html[data-theme="dark"] .app-main-content :is(.app-order-form, .app-sales-engine) button:hover:not(:disabled) {
+  filter: brightness(1.14);
+}
+
+html[data-theme="dark"] .app-main-content .ai-dashboard-container .bg-gradient {
+  background:
+    radial-gradient(circle at 10% 20%, rgb(59 130 246 / 10%) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgb(139 92 246 / 10%) 0%, transparent 40%);
+}
+
+html[data-theme="dark"] .app-main-content .ai-dashboard-container .card {
+  background-color: #1e293b;
+}
+
+html[data-theme="dark"] .app-main-content [style*="background-color: white"],
+html[data-theme="dark"] .app-main-content [style*="backgroundColor: white"] {
+  background-color: #1e293b !important;
+}
+
+html[data-theme="dark"] .app-login-page {
+  background-color: #0f172a;
+}
+
+html[data-theme="dark"] .app-login-page [class~="bg-slate-50"],
+html[data-theme="dark"] .app-login-page [class~="bg-white"] {
+  background-color: #1e293b;
+}
+
+html[data-theme="dark"] .app-login-page .app-login-card-content {
+  background-color: #1e293b;
+}
+
+html[data-theme="dark"] .app-login-page [class*="border-slate-"] {
+  border-color: #334155;
+}
+
+html[data-theme="dark"] .app-login-page h1,
+html[data-theme="dark"] .app-login-page p,
+html[data-theme="dark"] .app-login-page label {
+  color: #cbd5e1;
+}
+
+html[data-theme="dark"] .app-login-page :where(input) {
+  border-color: #475569;
+  background-color: #0f172a !important;
+  color: #e2e8f0;
+}

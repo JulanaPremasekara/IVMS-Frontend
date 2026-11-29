@@ -1,10 +1,11 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { 
   ShieldCheck, Mail, Lock, Eye, EyeOff, 
   ArrowRight, Info, Loader2, AlertCircle, 
   Globe 
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { getPageTitle } from '../config/pageTitles';
 
 export default function Login({ onLoginSuccess }) {
   const [showPassword, setShowPassword] = useState(false);
@@ -15,6 +16,10 @@ export default function Login({ onLoginSuccess }) {
   const [failedAttempts, setFailedAttempts] = useState(0);
   const [isLocked, setIsLocked] = useState(false);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    document.title = getPageTitle('/login');
+  }, []);
 
 const handleLogin = async (e) => {
   e.preventDefault();
@@ -70,16 +75,16 @@ const handleLogin = async (e) => {
 };
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-[#f8fafc] relative overflow-hidden">
+    <div className="app-login-page min-h-screen w-full flex items-center justify-center bg-[#f8fafc] relative">
       
       {/* --- Subtle Background Elements (Matching Image Style) --- */}
       <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:24px_24px] opacity-40" />
       <div className="absolute top-[-10%] right-[-10%] w-[40%] h-[40%] bg-blue-100 rounded-full blur-[120px]" />
 
-      <div className="w-full max-w-[460px] px-6 z-10">
+      <div className="app-login-content w-full max-w-[460px] z-10">
         
         {/* --- Logo Style --- */}
-        <div className="flex flex-col items-center mb-10">
+        <div className="flex flex-col items-center mb-6 sm:mb-10">
           <div className="relative group cursor-default">
             <div className="absolute inset-0 bg-blue-500 blur-2xl opacity-10"></div>
             <div className="relative flex items-center justify-center w-16 h-16 bg-blue-900 rounded-2xl shadow-xl">
@@ -97,9 +102,9 @@ const handleLogin = async (e) => {
 
         {/* --- Login Card (Solid High-Contrast Style) --- */}
         <div className="bg-white rounded-[2rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.08)] border border-slate-100 overflow-hidden">
-          <div className="p-10">
+          <div className="app-login-card-content">
             
-            <div className="mb-10 flex flex-col items-center text-center">
+            <div className="mb-8 sm:mb-10 flex flex-col items-center text-center">
               <div className="bg-slate-50 p-3 rounded-full mb-4">
                 <Globe size={20} className="text-blue-600" />
               </div>
@@ -204,7 +209,7 @@ const handleLogin = async (e) => {
           </div>
         </div>
         
-        <div className="mt-10 flex items-center justify-center gap-4">
+        <div className="mt-6 sm:mt-10 flex items-center justify-center gap-4">
             <span className="h-[1px] w-8 bg-slate-200"></span>
             <p className="text-[9px] text-slate-400 font-bold uppercase tracking-[0.4em]">
               Secured by Cognitive Defense

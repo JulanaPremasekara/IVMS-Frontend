@@ -1,13 +1,28 @@
-import React, { useEffect } from 'react';
-import { Outlet, useNavigate } from 'react-router-dom';
+import React, { Suspense, useEffect, useState } from 'react';
+import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import Header from './header';
 import Sidebar from './SideBAr';
+import { getPageTitle } from '../config/pageTitles';
 
 
 let hasRotated = false;
 
 const MainLayout = () => {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState(
+    () => localStorage.getItem('ivms-theme') === 'dark'
+  );
+
+  useEffect(() => {
+    document.title = getPageTitle(pathname);
+  }, [pathname]);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = isDarkMode ? 'dark' : 'light';
+    localStorage.setItem('ivms-theme', isDarkMode ? 'dark' : 'light');
+  }, [isDarkMode]);
 
   useEffect(() => {
     // Prevent React 18 Strict Mode from double-firing the one-time refresh token
@@ -53,18 +68,33 @@ const MainLayout = () => {
   }, [navigate]);
 
   return (
-    <div className="flex flex-col min-h-screen bg-slate-50/50">
+    <div className="app-layout flex flex-col min-h-screen bg-slate-50/50">
       {/* Fixed Header at the top */}
-      <Header />
+      <Header
+        isSidebarOpen={isSidebarOpen}
+        onMenuToggle={() => setIsSidebarOpen((open) => !open)}
+        isDarkMode={isDarkMode}
+        onThemeToggle={() => setIsDarkMode((enabled) => !enabled)}
+      />
       
-      <div className="flex flex-1">
+      <div className="app-layout-body flex flex-1">
         {/* Sidebar sticks to the left */}
-        <Sidebar />
+        <Sidebar isOpen={isSidebarOpen} onNavigate={() => setIsSidebarOpen(false)} />
+        {isSidebarOpen && (
+          <button
+            type="button"
+            className="app-sidebar-backdrop"
+            aria-label="Close navigation menu"
+            onClick={() => setIsSidebarOpen(false)}
+          />
+        )}
         
         {/* Main Content Area */}
-        <main className="flex-1 p-6 lg:p-10 overflow-y-auto">
-          <div className="max-w-7xl mx-auto">
-            <Outlet /> 
+        <main className="app-main flex-1 min-w-0 p-6 lg:p-10 overflow-y-auto">
+          <div className="app-main-content max-w-7xl mx-auto">
+            <Suspense fallback={<div className="flex min-h-48 items-center justify-center text-sm text-slate-500" role="status">Loading page...</div>}>
+              <Outlet />
+            </Suspense>
           </div>
         </main>
       </div>

@@ -1,70 +1,47 @@
+import { lazy, Suspense } from "react";
 import { createBrowserRouter, Outlet, Navigate } from "react-router-dom";
 import MainLayout from "./components/MainLayout";
 import NotFound from "./components/NotFound";
-import Login from "./components/Login";
 import ProtectedRoute from "./components/ProtectedRoute";
-
-// --- Procurement Pages ---
-import ProcurementHub from "./pages/ProcurementHub";
-import ProcurementShipment from "./pages/ProcurementShipment";
-import ProcurementLayout from "./pages/ProcurementLayout";
-import ProcurementCreatePurchaseOrder from "./pages/ProcurementCreatePurchaseOrder";
-import ProcurementManagePurchaseOrders from "./pages/ProcurementManagePurchaseOrders";
-import ProcurementReceiveGoods from "./pages/ProcurementReceiveGoods";
-import SupplierPortal from "./pages/SupplierPortal";
-import ManageVendors from "./pages/ManageVendors";
-import RegisterVendor from "./pages/RegisterVendor";
-import VendorAnalytics from "./pages/VendorAnalytics";
-import VendorDirectory from "./pages/VendorDirectory";
-
-// --- Inventory Hub Pages (Your Specific Part) ---
-import InventoryHub from "./pages/InventoryHub"; 
-import InventoryHub_Register from "./pages/InventoryHub_Register"; // UC-101
-import InventoryHub_Modify from "./pages/InventoryHub_Modify";     // UC-103
-import InventoryHub_Archive from "./pages/InventoryHub_Archive";   // UC-104
-
-
-
-// --- Financial Pages ---
-import FinancialLedger from "./pages/FinancialLedger";
-import FinancialReports from "./pages/FinancialReports";
-import InventoryDashboard from "./pages/InventoryDashboard";
-import InventoryHub_Search from "./pages/InventoryHub_Search";
-import DashboardContent from "./pages/DashboardContent";
-
-// Sales Engine
-import SalesEngine from "./pages/SalesEngine";
-
-// Placeholder Pages
 import PlaceholderPage from "./components/PlaceholderPage";
 
-// Admin Control
-import AdminControl from "./pages/Admincontrol";
-
-//User management
-import UserManagement from "./pages/Usermanagement";
-
-//Audit logs
-import AuditLogs from "./pages/Auditlogs";
-
-//Admin operation
-
-import AdminOperations from "./pages/Adminoperations";
-
-//Security Access Control
-import SecurityAccessControl from "./pages/Securityaccesscontrol";
-
+const Login = lazy(() => import("./components/Login"));
+const ProcurementHub = lazy(() => import("./features/procurement/pages/ProcurementHub"));
+const ProcurementShipment = lazy(() => import("./features/procurement/pages/ProcurementShipment"));
+const ProcurementLayout = lazy(() => import("./features/procurement/pages/ProcurementLayout"));
+const ProcurementCreatePurchaseOrder = lazy(() => import("./features/procurement/pages/ProcurementCreatePurchaseOrder"));
+const ProcurementManagePurchaseOrders = lazy(() => import("./features/procurement/pages/ProcurementManagePurchaseOrders"));
+const ProcurementReceiveGoods = lazy(() => import("./features/procurement/pages/ProcurementReceiveGoods"));
+const SupplierPortal = lazy(() => import("./features/suppliers/pages/SupplierPortal"));
+const ManageVendors = lazy(() => import("./features/suppliers/pages/ManageVendors"));
+const RegisterVendor = lazy(() => import("./features/suppliers/pages/RegisterVendor"));
+const VendorAnalytics = lazy(() => import("./features/suppliers/pages/VendorAnalytics"));
+const VendorDirectory = lazy(() => import("./features/suppliers/pages/VendorDirectory"));
+const InventoryHub = lazy(() => import("./features/inventory/pages/InventoryHub"));
+const InventoryHubRegister = lazy(() => import("./features/inventory/pages/InventoryHub_Register"));
+const InventoryHubModify = lazy(() => import("./features/inventory/pages/InventoryHub_Modify"));
+const InventoryHubArchive = lazy(() => import("./features/inventory/pages/InventoryHub_Archive"));
+const FinancialLedger = lazy(() => import("./features/financial/pages/FinancialLedger"));
+const FinancialReports = lazy(() => import("./features/financial/pages/FinancialReports"));
+const InventoryDashboard = lazy(() => import("./features/inventory/pages/InventoryDashboard"));
+const InventoryHubSearch = lazy(() => import("./features/inventory/pages/InventoryHub_Search"));
+const DashboardContent = lazy(() => import("./features/inventory/pages/DashboardContent"));
+const SalesEngine = lazy(() => import("./features/sales/pages/SalesEngine"));
+const AdminControl = lazy(() => import("./features/admin/pages/Admincontrol"));
+const UserManagement = lazy(() => import("./features/admin/pages/Usermanagement"));
+const AuditLogs = lazy(() => import("./features/admin/pages/Auditlogs"));
+const AdminOperations = lazy(() => import("./features/admin/pages/Adminoperations"));
+const SecurityAccessControl = lazy(() => import("./features/admin/pages/Securityaccesscontrol"));
 
 export const router = createBrowserRouter([
   {
     path: '/login',
-    element: <Login />
+    element: <Suspense fallback={<div className="flex min-h-48 items-center justify-center text-sm text-slate-500" role="status">Loading page...</div>}><Login /></Suspense>
   },
   {
     path: '/',
     element: <MainLayout />,
     children: [
-      //{ index: true, element: <Dashboard/>}, // Default route
       { index: true, element: <Navigate to="/login" replace />}, // Default route redirects to login    
       {
   path: "inventory",
@@ -76,15 +53,15 @@ export const router = createBrowserRouter([
     },
     {
       path: "register", // Matches /inventory/register
-      element: <ProtectedRoute allowedRoles={["Inventory Manager"]}><InventoryHub_Register /></ProtectedRoute>
+      element: <ProtectedRoute allowedRoles={["Inventory Manager"]}><InventoryHubRegister /></ProtectedRoute>
     },
     {
       path: "modify", // Matches /inventory/modify
-      element: <ProtectedRoute allowedRoles={["Inventory Manager"]}><InventoryHub_Modify /></ProtectedRoute>
+      element: <ProtectedRoute allowedRoles={["Inventory Manager"]}><InventoryHubModify /></ProtectedRoute>
     },
     {
       path: "archive", // Matches /inventory/archive
-      element: <ProtectedRoute allowedRoles={["Inventory Manager"]}><InventoryHub_Archive /></ProtectedRoute>
+      element: <ProtectedRoute allowedRoles={["Inventory Manager"]}><InventoryHubArchive /></ProtectedRoute>
     },
     {
       path: "inventoryHub",
@@ -94,7 +71,7 @@ export const router = createBrowserRouter([
 },
       {
         path:"search",
-        element:<ProtectedRoute allowedRoles={["Inventory Manager"]}><InventoryHub_Search/></ProtectedRoute>
+        element:<ProtectedRoute allowedRoles={["Inventory Manager"]}><InventoryHubSearch/></ProtectedRoute>
       },
 
       // 2. Procurement Module Routes

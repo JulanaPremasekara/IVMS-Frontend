@@ -5,7 +5,7 @@ import {
 } from 'lucide-react';
 
 export const NAV_ITEMS = [
-  { id: 'dashboard', icon: LayoutGrid, label: 'Dashboard', path: '/' },
+  //{ id: 'dashboard', icon: LayoutGrid, label: 'Dashboard', path: '/' },
   { 
     id: 'inventory', 
     icon: Package, 
@@ -25,7 +25,7 @@ export const NAV_ITEMS = [
     label: 'Admin Control',
     path: '/admin',
   },
-  { id: 'settings', icon: Settings, label: 'System Settings', path: '/user-management' },
+  //{ id: 'settings', icon: Settings, label: 'System Settings', path: '/user-management' },
 
 ];
 

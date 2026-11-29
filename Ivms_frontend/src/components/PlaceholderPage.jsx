@@ -23,9 +23,9 @@ const PlaceholderPage = ({ title, icon, description }) => {
 const styles = {
   container: {
     flex: 1,
-    padding: '30px',
+    padding: '0',
     overflowY: 'auto',
-    backgroundColor: '#f9f9f9',
+    backgroundColor: 'transparent',
   },
   header: {
     marginBottom: '30px',
@@ -33,19 +33,20 @@ const styles = {
   title: {
     fontSize: '32px',
     fontWeight: 'bold',
-    color: '#333',
+    color: '#0f172a',
     margin: '0 0 8px 0',
   },
   subtitle: {
-    color: '#999',
+    color: '#64748b',
     fontSize: '14px',
     margin: '0',
   },
   content: {
     backgroundColor: 'white',
-    borderRadius: '12px',
+    borderRadius: '14px',
     padding: '60px 20px',
-    boxShadow: '0 2px 8px rgba(0,0,0,0.08)',
+    border: '1px solid #e2e8f0',
+    boxShadow: '0 1px 3px rgba(15,23,42,0.06)',
     textAlign: 'center',
   },
   placeholder: {
@@ -61,18 +62,18 @@ const styles = {
   placeholderTitle: {
     fontSize: '24px',
     fontWeight: '600',
-    color: '#333',
+    color: '#1e293b',
     margin: '0 0 10px 0',
   },
   placeholderText: {
     fontSize: '16px',
-    color: '#666',
+    color: '#475569',
     fontWeight: '500',
     margin: '0',
   },
   placeholderSubtext: {
     fontSize: '13px',
-    color: '#999',
+    color: '#64748b',
     margin: '8px 0 0 0',
   },
 };
